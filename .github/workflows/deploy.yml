@@ -8,7 +8,10 @@ jobs:
     env:
       POSTHOG_API_KEY: ${{ secrets.POSTHOG_API_KEY }}
     steps:
-      - uses: actions/checkout@v1
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
       - uses: enriikke/gatsby-gh-pages-action@v2
         with:
           access-token: ${{ secrets.ACCESS_TOKEN }}
