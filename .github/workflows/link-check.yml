@@ -1,0 +1,51 @@
+name: Link check
+
+on:
+  schedule:
+    - cron: "0 6 * * 1" # Mondays 06:00 UTC
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  issues: write
+
+jobs:
+  linkcheck:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Check links
+        id: lychee
+        uses: lycheeverse/lychee-action@v2
+        with:
+          args: >-
+            --no-progress
+            --max-retries 3
+            --accept 200..=299,403,429
+            --exclude-path node_modules
+            'content/**/*.md'
+          output: ./lychee/out.md
+          fail: false
+
+      - name: Find open dead-links issue
+        id: existing
+        if: steps.lychee.outputs.exit_code != 0
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          n=$(gh issue list -R "$GITHUB_REPOSITORY" --label dead-links --state open --json number -q '.[0].number')
+          echo "number=$n" >> "$GITHUB_OUTPUT"
+
+      - name: Open or update issue
+        if: steps.lychee.outputs.exit_code != 0
+        uses: peter-evans/create-issue-from-file@v5
+        with:
+          issue-number: ${{ steps.existing.outputs.number }}
+          title: Dead links found
+          content-filepath: ./lychee/out.md
+          labels: dead-links
+
+      - name: Fail run (triggers GitHub email)
+        if: steps.lychee.outputs.exit_code != 0
+        run: exit 1
