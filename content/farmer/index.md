@@ -10,7 +10,7 @@ priority: 1290
 numbered_links: false
 links:
 - title: Farmari
-  url:   https://studio.code.org/s/coursee-2023/lessons/13/levels/1?lang=fi-FI
+  url:   https://studio.code.org/courses/coursed-2025/units/1/lessons/17/levels/1?lang=fi-FI
 ---
 
 Tehtävissä ei valitettavasti ole suomenkielisiä tehtävänantoja. Lisäksi osassa on englanninkielisiä monivalintatehtäviä, jotka pitää tajuta jättää välistä (muistuta oppilaita!) Suosittelen kuitenkin harjoitusten tekemistä, sillä tarjolla ei ole paljoa muita harjoitteita, jotka harjoittaisivat `niin-kauan-kuin` silmukan käyttöä.

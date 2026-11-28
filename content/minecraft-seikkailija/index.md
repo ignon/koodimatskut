@@ -9,7 +9,7 @@ slug: minecraft-seikkailija
 tags: [toista, jos-lause]
 links:
 - title: "Seikkailija"
-  url:   https://studio.code.org/s/mc/lessons/1/levels/1?lang=fi-FI
+  url:   https://studio.code.org/courses/mc/units/1/lessons/1/levels/1?lang=fi-FI
 ---
 
 <!--![](./exercise-8.jpg)

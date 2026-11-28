@@ -10,5 +10,5 @@ tags: [sisäkkäiset silmukat, funktiot, "kulmat (matematiikka)"]
 numbered_links: false
 links:
 - title: Taiteilija
-  url:   http://studio.code.org/s/artist/reset?lang=fi-FI
+  url:   https://studio.code.org/s/artist/reset?lang=fi-FI
 ---
